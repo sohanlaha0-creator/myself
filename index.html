@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sohan Laha | Professional Portfolio</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f5f7f6;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:white;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:800;
+      color:#005f3c;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#333;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#6b1028;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      min-height:95vh;
+      background:linear-gradient(135deg,#005f3c,#6b1028);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:70px 8%;
+      color:white;
+    }
+
+    .hero-container{
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      gap:60px;
+      align-items:center;
+      width:100%;
+      max-width:1300px;
+    }
+
+    .hero-text h4{
+      font-size:20px;
+      letter-spacing:1px;
+      margin-bottom:15px;
+      color:#d8ffef;
+      font-weight:500;
+    }
+
+    .hero-text h1{
+      font-size:75px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero-text p{
+      font-size:19px;
+      line-height:1.9;
+      max-width:720px;
+      color:#f0f0f0;
+    }
+
+    .hero-buttons{
+      margin-top:35px;
+      display:flex;
+      gap:20px;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+      font-size:16px;
+    }
+
+    .primary-btn{
+      background:white;
+      color:#005f3c;
+    }
+
+    .primary-btn:hover{
+      background:#d7fff0;
+    }
+
+    .secondary-btn{
+      border:2px solid white;
+      color:white;
+    }
+
+    .secondary-btn:hover{
+      background:white;
+      color:#6b1028;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:22px;
+      padding:45px;
+    }
+
+    .hero-card h3{
+      font-size:28px;
+      margin-bottom:30px;
+      color:white;
+    }
+
+    .info{
+      margin-bottom:22px;
+    }
+
+    .info span{
+      display:block;
+      font-size:14px;
+      color:#c7ffea;
+      margin-bottom:5px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .info p{
+      font-size:18px;
+      font-weight:600;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:50px;
+      font-weight:800;
+      color:#005f3c;
+      margin-bottom:18px;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      max-width:850px;
+      margin:0 auto 60px;
+      color:#666;
+      font-size:18px;
+      line-height:1.8;
+    }
+
+    /* GRID */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.07);
+      transition:0.3s;
+      border-top:5px solid #005f3c;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card h3{
+      font-size:26px;
+      margin-bottom:20px;
+      color:#6b1028;
+    }
+
+    .card p,
+    .card li{
+      color:#555;
+      line-height:1.9;
+      font-size:16px;
+    }
+
+    .card ul{
+      padding-left:18px;
+    }
+
+    /* TIMELINE */
+
+    .timeline{
+      position:relative;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:50%;
+      width:4px;
+      height:100%;
+      background:#005f3c;
+      transform:translateX(-50%);
+    }
+
+    .timeline-item{
+      width:50%;
+      padding:25px;
+      position:relative;
+    }
+
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-content{
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .timeline-content h4{
+      color:#6b1028;
+      margin-bottom:12px;
+      font-size:24px;
+    }
+
+    .timeline-content p{
+      color:#555;
+      line-height:1.8;
+    }
+
+    /* INTEREST */
+
+    .interest-box{
+      background:linear-gradient(135deg,#005f3c,#6b1028);
+      padding:70px;
+      border-radius:24px;
+      text-align:center;
+      color:white;
+    }
+
+    .interest-box h2{
+      font-size:48px;
+      margin-bottom:25px;
+    }
+
+    .interest-box p{
+      max-width:950px;
+      margin:auto;
+      font-size:19px;
+      line-height:1.9;
+      color:#f0f0f0;
+    }
+
+    /* CONTACT */
+
+    .contact-section{
+      text-align:center;
+    }
+
+    .contact-top-text{
+      font-size:16px;
+      color:#6b1028;
+      letter-spacing:3px;
+      font-weight:700;
+      margin-bottom:15px;
+    }
+
+    .contact-title{
+      font-size:72px;
+      font-weight:900;
+      color:#005f3c;
+      margin-bottom:25px;
+      line-height:1.1;
+    }
+
+    .contact-description{
+      max-width:850px;
+      margin:auto;
+      font-size:21px;
+      line-height:1.8;
+      color:#555;
+      margin-bottom:70px;
+    }
+
+    .contact-box{
+      background:white;
+      border-radius:28px;
+      padding:60px 50px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.08);
+      border:2px solid rgba(0,95,60,0.12);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:35px;
+      text-align:center;
+    }
+
+    .contact-item{
+      padding:25px;
+      position:relative;
+    }
+
+    .contact-item h4{
+      font-size:28px;
+      margin-bottom:18px;
+      color:#005f3c;
+      font-weight:800;
+    }
+
+    .contact-item p{
+      font-size:20px;
+      color:#444;
+      line-height:1.7;
+      word-break:break-word;
+    }
+
+    .contact-item a{
+      text-decoration:none;
+      color:#444;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .contact-item a:hover{
+      color:#005f3c;
+    }
+
+    .divider{
+      width:100%;
+      height:1px;
+      background:#ddd;
+      margin:45px 0;
+    }
+
+    .contact-bottom{
+      text-align:center;
+    }
+
+    .contact-bottom h3{
+      font-size:40px;
+      color:#005f3c;
+      margin-bottom:15px;
+      font-weight:800;
+    }
+
+    .contact-bottom p{
+      font-size:20px;
+      color:#555;
+      line-height:1.8;
+      max-width:800px;
+      margin:auto;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:#ddd;
+      text-align:center;
+      padding:30px;
+      margin-top:80px;
+      font-size:15px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+      .hero-container{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:58px;
+      }
+
+      .timeline::before{
+        left:10px;
+      }
+
+      .timeline-item{
+        width:100%;
+        left:0 !important;
+        text-align:left !important;
+        padding-left:40px;
+      }
+
+      .contact-title{
+        font-size:52px;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-text h1{
+        font-size:44px;
+      }
+
+      .section-title{
+        font-size:38px;
+      }
+
+      .interest-box{
+        padding:40px 25px;
+      }
+
+      .contact-title{
+        font-size:42px;
+      }
+
+      .contact-description{
+        font-size:18px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">SOHAN LAHA</div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div class="hero-text">
+
+        <h4>Professional Student Portfolio</h4>
+
+        <h1>Sohan Laha</h1>
+
+        <p>
+          Motivated and disciplined student with a strong academic background and a deep passion for technology, digital creativity, and continuous learning. Successfully completed both secondary and higher secondary education with First Division results. Skilled in Computer Applications with strong adaptability, communication skills, and a professional mindset suitable for modern corporate and digital environments.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#about" class="btn primary-btn">Explore Profile</a>
+
+          <a href="#contact" class="btn secondary-btn">Get In Touch</a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-card">
+
+        <h3>Professional Overview</h3>
+
+        <div class="info">
+          <span>Academic Qualification</span>
+          <p>10th & 12th Passed with First Division</p>
+        </div>
+
+        <div class="info">
+          <span>Core Expertise</span>
+          <p>Computer Applications & Digital Technology</p>
+        </div>
+
+        <div class="info">
+          <span>Professional Traits</span>
+          <p>Creative • Adaptive • Focused • Disciplined</p>
+        </div>
+
+        <div class="info">
+          <span>Interests</span>
+          <p>Technology, Football, Creative Media</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <p class="section-subtitle">
+      A dedicated learner with a strong academic foundation, technical understanding, and a professional growth mindset.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Professional Summary</h3>
+
+        <p>
+          I am a motivated and career-focused individual with a strong interest in technology, digital creativity, and continuous learning. My educational achievements reflect consistency, dedication, and discipline. I aim to build a successful future in the technology sector by continuously improving my technical and professional skills.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Core Strengths</h3>
+
+        <ul>
+          <li>Strong communication abilities</li>
+          <li>Quick learning and adaptability</li>
+          <li>Creative and analytical mindset</li>
+          <li>Problem-solving capabilities</li>
+          <li>Team collaboration skills</li>
+          <li>Professional attitude and discipline</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Career Objective</h3>
+
+        <p>
+          To establish a successful career in the field of technology and digital innovation while contributing positively through dedication, professionalism, and continuous self-improvement.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+
+    <h2 class="section-title">Educational Background</h2>
+
+    <p class="section-subtitle">
+      Academic milestones that showcase commitment, consistency, and strong performance.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h4>Madhyamik Examination</h4>
+
+          <p>
+            Successfully completed Secondary Education with First Division while building a strong academic and personal foundation.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h4>Higher Secondary Examination</h4>
+
+          <p>
+            Completed Higher Secondary Education with First Division, reflecting academic consistency and dedication toward excellence.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2 class="section-title">Technical Skills</h2>
+
+    <p class="section-subtitle">
+      Technical and professional capabilities developed through continuous learning and practice.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Computer Applications</h3>
+
+        <ul>
+          <li>MS Word, Excel & PowerPoint</li>
+          <li>Internet & Digital Research</li>
+          <li>Basic Web Design</li>
+          <li>Documentation & Presentation</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Creative Skills</h3>
+
+        <ul>
+          <li>Photo Editing & Digital Creativity</li>
+          <li>Content Presentation</li>
+          <li>Visual Communication</li>
+          <li>Creative Design Thinking</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Professional Skills</h3>
+
+        <ul>
+          <li>Leadership Qualities</li>
+          <li>Time Management</li>
+          <li>Team Collaboration</li>
+          <li>Professional Communication</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERESTS -->
+
+  <section id="interests">
+
+    <div class="interest-box">
+
+      <h2>Interests & Passion</h2>
+
+      <p>
+        Apart from academics and technology, I have a strong passion for football and sports culture. I proudly support Mohun Bagan Athletic Club and deeply admire the club’s legacy, discipline, and fighting spirit. Football inspires qualities like teamwork, leadership, determination, and consistency — values that I apply in both personal and professional life.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="contact-section">
+
+    <div class="contact-top-text">GET IN TOUCH</div>
+
+    <h2 class="contact-title">Contact Information</h2>
+
+    <p class="contact-description">
+      Open to networking, collaborations, learning opportunities, and future professional connections. Feel free to reach out through any of the contact details below.
+    </p>
+
+    <div class="contact-box">
+
+      <div class="contact-grid">
+
+        <div class="contact-item">
+
+          <h4>Email</h4>
+
+          <p>
+            <a href="mailto:sohanlaha0@gmail.com">
+              sohanlaha0@gmail.com
+            </a>
+          </p>
+
+        </div>
+
+        <div class="contact-item">
+
+          <h4>Phone Number</h4>
+
+          <p>
+            <a href="tel:+918585883342">
+              +91 8585883342
+            </a>
+          </p>
+
+        </div>
+
+        <div class="contact-item">
+
+          <h4>Location</h4>
+
+          <p>Kolkata, West Bengal, India</p>
+
+        </div>
+
+        <div class="contact-item">
+
+          <h4>Field of Interest</h4>
+
+          <p>Technology • Digital Media • IT</p>
+
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="contact-bottom">
+
+        <h3>Let's Connect</h3>
+
+        <p>
+          Feel free to connect for collaborations, opportunities, projects, networking, or simply a professional conversation. Always open to learning and growing through meaningful connections.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Sohan Laha. All Rights Reserved.
+
+  </footer>
+
+</body>
+</html>
